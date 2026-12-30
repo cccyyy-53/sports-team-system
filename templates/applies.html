@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}报名名单 · 运动组队系统{% endblock %}
+
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('page_teams') }}">组队广场</a> / 报名名单</div>
+
+<div id="appliesRoot" data-team-id="{{ team_id }}">
+  <div class="card card-pad"><p class="page-sub">加载中…</p></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static_url('js/applies.js') }}"></script>
+{% endblock %}

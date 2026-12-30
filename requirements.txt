@@ -1,0 +1,8 @@
+# 运行必需
+Flask>=3.0,<4.0
+PyMySQL>=1.1.0,<2.0
+cryptography>=42.0
+
+# 跑测试需要（比运行时多一个 pytest）
+pytest>=8.0
+

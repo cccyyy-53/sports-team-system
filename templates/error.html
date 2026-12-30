@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · 运动组队系统{% endblock %}
+
+{% block content %}
+<div class="card card-pad" style="max-width:520px;margin:60px auto;text-align:center">
+  <h1 style="font-size:42px;color:var(--primary);margin-bottom:8px">{{ code }}</h1>
+  <p class="page-sub" style="margin-bottom:20px">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('page_teams') }}">回到组队广场</a>
+</div>
+{% endblock %}

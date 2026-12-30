@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}登录 · 运动组队系统{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block page_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-side">
+    <h1>找搭子，一起动起来</h1>
+    <p class="lead">发布一场球局或一次夜跑，等队友来报名；发起人审核通过后人数自动累加，满员即刻锁定名额。</p>
+    <div class="auth-points">
+      <div class="auth-point"><span class="tick">✓</span><span>登录后可浏览全部组队，按项目、状态、关键字筛选</span></div>
+      <div class="auth-point"><span class="tick">✓</span><span>发布时自动做「同时间同地点」冲突检测，撞车立刻提示</span></div>
+      <div class="auth-point"><span class="tick">✓</span><span>报名前先查名额，审核通过人数 +1，满员自动改为「已满」</span></div>
+      <div class="auth-point"><span class="tick">✓</span><span>报名时间、审核时间由数据库自动打时间戳，不用手填</span></div>
+    </div>
+  </section>
+
+  <section class="card auth-card">
+    <h2 id="authTitle">登录</h2>
+    <p class="sub" id="authSub">用演示账号进入系统，密码统一是 123456</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="login" class="active">登录</button>
+      <button type="button" data-tab="register">注册新账号</button>
+    </div>
+
+    <div class="alert" id="authAlert"></div>
+
+    <!-- 登录表单 -->
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="loginUsername">用户名</label>
+        <input type="text" id="loginUsername" name="username" placeholder="例如 demo1" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">密码</label>
+        <input type="password" id="loginPassword" name="password" placeholder="演示账号密码 123456" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">登录</button>
+
+      <div class="demo-box">
+        <div class="t">演示账号（点一下自动填入）</div>
+        <div class="chips">
+          <button type="button" class="chip" data-user="demo1">demo1 · 成员 A</button>
+          <button type="button" class="chip" data-user="demo2">demo2 · 成员 B</button>
+          <button type="button" class="chip" data-user="demo3">demo3 · 成员 C</button>
+          <button type="button" class="chip" data-user="demo4">demo4 · 成员 D</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- 注册表单 -->
+    <form id="registerForm" style="display:none" autocomplete="off">
+      <div class="field">
+        <label for="regUsername">用户名<span class="req">*</span></label>
+        <input type="text" id="regUsername" placeholder="登录用的账号，不能重复" required>
+      </div>
+      <div class="field">
+        <label for="regPassword">密码<span class="req">*</span></label>
+        <input type="password" id="regPassword" placeholder="至少 6 位" required>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="regName">真实姓名</label>
+          <input type="text" id="regName" placeholder="选填">
+        </div>
+        <div class="field">
+          <label for="regGender">性别</label>
+          <select id="regGender">
+            <option value="保密">保密</option>
+            <option value="男">男</option>
+            <option value="女">女</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="regPhone">手机号</label>
+          <input type="tel" id="regPhone" placeholder="选填">
+        </div>
+        <div class="field">
+          <label for="regEmail">邮箱</label>
+          <input type="email" id="regEmail" placeholder="选填">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="regSubmit">注册</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static_url('js/login.js') }}"></script>
+{% endblock %}

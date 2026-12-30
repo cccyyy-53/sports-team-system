@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}组队广场 · 运动组队系统{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">组队广场</h1>
+    <p class="page-sub">所有已发布的组队都在这里。发起人可以现场修改、删除；其他人可以一键报名。</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('page_team_new') }}">＋ 发布组队</a>
+</div>
+
+<div class="alert" id="pageAlert"></div>
+
+<div class="card filter-bar">
+  <div class="field grow">
+    <label for="fKeyword">关键字</label>
+    <input type="text" id="fKeyword" placeholder="搜索标题 / 地点 / 说明，例如「篮球」">
+  </div>
+  <div class="field">
+    <label for="fSport">运动项目</label>
+    <select id="fSport"><option value="">全部</option></select>
+  </div>
+  <div class="field">
+    <label for="fStatus">状态</label>
+    <select id="fStatus">
+      <option value="">全部</option>
+      <option value="招募中">招募中</option>
+      <option value="已满">已满</option>
+      <option value="已截止">已截止</option>
+      <option value="已结束">已结束</option>
+      <option value="已取消">已取消</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="fMine">范围</label>
+    <select id="fMine">
+      <option value="">全部组队</option>
+      <option value="created">我发起的</option>
+      <option value="joined">我报名的</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" id="btnSearch" type="button">查询</button>
+  <button class="btn btn-ghost" id="btnReset" type="button">重置</button>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><b id="statTotal">0</b><span>筛选结果总数</span></div>
+  <div class="stat"><b id="statOpen">0</b><span>招募中</span></div>
+  <div class="stat"><b id="statFull">0</b><span>已满</span></div>
+  <div class="stat"><b id="statMine">0</b><span>我参与的</span></div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th style="min-width:220px">活动</th>
+          <th style="min-width:110px">时间</th>
+          <th style="min-width:130px">地点</th>
+          <th style="min-width:120px">人数</th>
+          <th style="min-width:110px">报名截止时间</th>
+          <th style="min-width:110px">水平 / 审核</th>
+          <th style="min-width:90px">状态</th>
+          <th style="min-width:190px; text-align:right">操作</th>
+        </tr>
+      </thead>
+      <tbody id="teamRows"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="teamEmpty" style="display:none">
+    <h4>没有符合条件的组队</h4>
+    <p>换个关键字试试，或者自己发一条。</p>
+  </div>
+</div>
+
+<div class="pager" id="pager">
+  <div class="pager-info" id="pagerInfo">—</div>
+  <div class="pager-actions">
+    <label class="pager-info" for="fSize">每页</label>
+    <select id="fSize">
+      <option value="10">10</option>
+      <option value="20" selected>20</option>
+      <option value="50">50</option>
+    </select>
+    <button class="btn btn-sm" id="btnPrev" type="button">上一页</button>
+    <span class="pager-info" id="pagerNow">1 / 1</span>
+    <button class="btn btn-sm" id="btnNext" type="button">下一页</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static_url('js/teams.js') }}"></script>
+{% endblock %}

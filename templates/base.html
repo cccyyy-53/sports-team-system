@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}运动组队系统{% endblock %}</title>
+  <link rel="stylesheet" href="{{ static_url('css/app.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% if current_user %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('page_teams') }}">
+      <span class="brand-mark">ST</span>
+      <span class="brand-text">运动组队系统<small>Sport Team</small></span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link {% if page == 'teams' %}active{% endif %}" href="{{ url_for('page_teams') }}">组队广场</a>
+      <a class="nav-link {% if page == 'profile' %}active{% endif %}" href="{{ url_for('page_profile') }}">个人中心</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn btn-primary btn-sm" href="{{ url_for('page_team_new') }}">发布组队</a>
+      <div class="user-chip">
+        <span class="avatar">{{ (current_user.name or current_user.username)[0] }}</span>
+        <span class="user-meta">
+          <b>{{ current_user.name }}</b>
+          <i>{{ current_user.username }}{% if current_user.role == '管理员' %} · 管理员{% endif %}</i>
+        </span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">退出</button>
+    </div>
+  </div>
+</header>
+{% endif %}
+
+<main class="page {% block page_class %}{% endblock %}">
+  {% block content %}{% endblock %}
+</main>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div id="modalRoot"></div>
+
+<script>
+  window.CURRENT_USER = {% if current_user %}{"id": {{ current_user.id }}, "name": {{ current_user.name|tojson }}, "username": {{ current_user.username|tojson }}, "role": {{ current_user.role|tojson }}}{% else %}null{% endif %};
+  window.CURRENT_USER_ID = window.CURRENT_USER ? window.CURRENT_USER.id : 0;
+</script>
+<script src="{{ static_url('js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

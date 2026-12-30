@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'new' %}发布组队{% else %}修改组队{% endif %} · 运动组队系统{% endblock %}
+{% block page_class %}narrow{% endblock %}
+
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('page_teams') }}">组队广场</a> / {% if mode == 'new' %}发布组队{% else %}修改组队{% endif %}</div>
+<div class="page-head">
+  <div>
+    <h1 class="page-title">{% if mode == 'new' %}发布组队{% else %}修改组队{% endif %}</h1>
+    <p class="page-sub">
+      {% if mode == 'new' %}
+      填完点发布，数据库会自动检查「同一时间同一地点」是否已有别的组队。
+      {% else %}
+      改完保存，保存时同样会重新做一次冲突检测。
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+<div class="alert" id="formAlert"></div>
+
+<form class="card card-pad" id="teamForm" data-mode="{{ mode }}" data-team-id="{{ team_id or '' }}">
+  <div class="section-title"><span class="dot"></span>基本信息</div>
+
+  <div class="field">
+    <label for="fTitle">组队标题<span class="req">*</span></label>
+    <input type="text" id="fTitle" maxlength="100" placeholder="例如：周六下午体育馆 3v3 篮球" required>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="fSport">运动项目<span class="req">*</span></label>
+      <select id="fSport" required><option value="">请选择</option></select>
+    </div>
+    <div class="field">
+      <label for="fLevel">运动水平</label>
+      <select id="fLevel">
+        <option value="">不限</option>
+        <option value="新手">新手</option>
+        <option value="进阶">进阶</option>
+        <option value="高手">高手</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="fStart">开始时间<span class="req">*</span></label>
+      <input type="datetime-local" id="fStart" required>
+    </div>
+    <div class="field">
+      <label for="fEnd">结束时间<span class="req">*</span></label>
+      <input type="datetime-local" id="fEnd" required>
+      <div class="hint">结束时间必须晚于开始时间</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="fVenue">活动地点<span class="req">*</span></label>
+      <select id="fVenue">
+        <option value="">请先选择运动项目</option>
+      </select>
+      <select id="fCourt" style="margin-top:8px" disabled>
+        <option value="">（该场馆不分场地）</option>
+      </select>
+      <input type="hidden" id="fPlace">
+      <div class="hint" id="placeHint">先选场馆，再选场地；最终地点 = 场馆·场地</div>
+    </div>
+    <div class="field">
+      <label for="fDeadline">报名截止时间</label>
+      <input type="datetime-local" id="fDeadline">
+      <div class="hint">留空表示不限制；必须早于活动开始时间，过期后报名会被拒绝</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="fNeed">需求人数（不含发起人）<span class="req">*</span></label>
+      <input type="number" id="fNeed" min="1" max="50" value="4" required>
+      <div class="hint">还要招几个人；审核通过人数达到这个数，状态自动变成「已满」</div>
+    </div>
+    <div class="field">
+      <label for="fAudit">审核方式</label>
+      <select id="fAudit">
+        <option value="自动通过">自动通过（报名即成功，人数马上 +1）</option>
+        <option value="发起人审核">发起人审核（发起人在名单页通过/拒绝）</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="fDetail">详细说明</label>
+    <textarea id="fDetail" maxlength="2000" placeholder="活动玩法、集合方式、装备要求等（会在列表页展开显示）"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="fNotice">公告内容</label>
+    <input type="text" id="fNotice" maxlength="200" placeholder="例如：自带水，穿运动鞋">
+  </div>
+
+  <div class="form-actions">
+    <a class="btn" href="{{ url_for('page_teams') }}">取消</a>
+    <button class="btn btn-primary" type="submit" id="submitBtn">
+      {% if mode == 'new' %}发布{% else %}保存修改{% endif %}
+    </button>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static_url('js/form.js') }}"></script>
+{% endblock %}
